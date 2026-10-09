@@ -5,7 +5,11 @@
  * transport adaptation and request-model refresh for supported provider hooks.
  * Changelog: port complete Native ULW doctrine, session arming, specialised
  * workflow pointers and evidence-bound loop/execute continuation.
+ * Changelog: port omo-wish (DevNewbie1826/omo-wish @ ce66afa) as the /wish
+ * workflow: wish skill + references, template, arming entry sentence.
  * Invoke /ulw <task> or the specialised /ulw-* and /mass-ulw commands.
+ * /wish <request> runs the bounded wish workflow end to end (ported from
+ * omo-wish); it arms ULW and follows skills/wish/SKILL.md.
  * Additional commands: /debugging, /review-work, /visual-qa, /visualize,
  * /frontend, /data-scientist, /remove-ai-slops, /hyperplan, /memory-advisor,
  * /reflection and /init-deep. These do not implicitly arm ULW.

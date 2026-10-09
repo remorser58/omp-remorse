@@ -56,7 +56,7 @@ test("registered skill metadata and relative resource links resolve inside the s
 });
 
 test("workflow templates resolve their skill resources relative to the template", () => {
-  for (const name of ["ulw-plan", "ulw-execute", "ulw-loop", "ulw-research", "mass-ulw"]) {
+  for (const name of ["ulw-plan", "ulw-execute", "ulw-loop", "ulw-research", "mass-ulw", "wish"]) {
     const template = new URL(`./prompts/${name}.md`, import.meta.url);
     const source = readFileSync(template, "utf8");
     const target = source.split("`")[1];

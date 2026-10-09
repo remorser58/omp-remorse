@@ -13,6 +13,7 @@ omp -e ./omp-ulw/index.ts
 
 - `/ulw <작업>`: ULW 활성화. 이후 같은 세션에서도 유지됩니다.
 - `/ulw-plan`, `/ulw-execute`, `/ulw-loop`, `/ulw-research`, `/mass-ulw`: 계획, 실행, 목표 루프, 리서치, 의존 작업 실행.
+- `/wish <작업>`: omo-wish 포팅. ULW를 켜고 목적 경계(companion 포함) 안에서 계획→worktree DAG 실행→QA→PR→최종 리뷰→merge까지 한 번의 승인으로 진행합니다.
 - `/debugging`, `/review-work`, `/visual-qa`, `/frontend` 등: 필요한 전문 스킬 호출.
 
 일반 `/ulw`는 전문 워크플로를 자동으로 켜지 않습니다. 참조 문서는 필요한 시점에만 읽으며, 기존 프로젝트 지침과 권한 규칙을 보존합니다.

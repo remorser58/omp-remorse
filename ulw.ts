@@ -44,10 +44,13 @@ const workflows = [
   { name: "ulw-loop", pattern: /\bulw[\s-]*loop\b/i },
   { name: "ulw-execute", pattern: /\bulw[\s-]*execute\b/i },
   { name: "ulw-research", pattern: /\b(?:ulw|mass[\s-]*ulw|ulw[\s-]*mass|mulw|meth)[\s-]*research\b/i },
-  ...["debugging", "review-work", "visual-qa", "visualize", "frontend", "data-scientist", "remove-ai-slops", "hyperplan", "memory-advisor", "reflection", "init-deep"].map(name => ({
+  ...["debugging", "review-work", "visual-qa", "visualize", "frontend", "data-scientist", "remove-ai-slops", "hyperplan", "memory-advisor", "reflection", "init-deep", "wish"].map(name => ({
     name, pattern: new RegExp(String.raw`(?:^\s*/?|\s/)${name}(?=\s|$)`, "i"),
   })),
 ].map(workflow => ({ ...workflow, pattern: new RegExp(notAfterIdentifier + workflow.pattern.source + notIntoIdentifier, "i") }));
+
+/** omo-wish entry sentence (parity with upstream prompts/wish.md): the bare ultrawork keyword arms the session once and selects the wish pointer. */
+const wishDirective = "Use ultrawork. Read and follow the `wish` skill for this request.";
 
 /** Native ULW ignores quoted code and already-expanded directive/pointer blocks. */
 export function visibleUlwText(text: string): string {
@@ -106,7 +109,8 @@ export function registerUlw(pi: UlwApi): void {
         commandPending = true;
         continuationFingerprint = undefined;
         consecutiveContinuations = 0;
-        pi.sendUserMessage(`${name}\n\n${args}`);
+        // omo-wish parity: the /wish entry carries the ultrawork keyword so the session arms once and the wish pointer fires; prompts/wish.md is the native-discovery fallback with the same sentence.
+        pi.sendUserMessage(name === "wish" ? `wish\n\n${args}\n\n${wishDirective}` : `${name}\n\n${args}`);
       },
     });
   }

@@ -62,6 +62,31 @@ describe("Native ULW session behavior", () => {
       expect(host.prepare(host.submitted!, "extension")).toBeDefined();
     }
   });
+  test("/wish arms ULW once and emits the wish pointer while other skill commands stay unarming", async () => {
+    const host = new Host();
+    await host.commands.get("wish")!("fix the login redirect", host.context);
+    expect(host.submitted).toBe("wish\n\nfix the login redirect\n\nUse ultrawork. Read and follow the `wish` skill for this request.");
+    const prepared = host.prepare(host.submitted!, "extension")!;
+    expect(prepared.systemPrompt.some(block => block.startsWith("<omo-ulw-policy>"))).toBe(true);
+    expect(prepared.message?.content).toContain("<omo-wish-pointer>");
+    expect(prepared.message?.content).toContain("skills/wish/SKILL.md");
+    expect(host.entries).toEqual([{ type: "custom", customType: "omo-ultrawork:state", data: true }]);
+    // A second /wish in the armed session re-points without a second state entry or policy duplication.
+    await host.commands.get("wish")!("and the signup bug", host.context);
+    const second = host.prepare(host.submitted!, "extension")!;
+    expect(second.message?.content).toContain("<omo-wish-pointer>");
+    expect(second.systemPrompt.filter(block => block.startsWith("<omo-ulw-policy>"))).toHaveLength(1);
+    expect(host.entries).toHaveLength(1);
+    // Bare typed /wish (no command expansion) points but does not arm without the keyword.
+    const typed = new Host();
+    const typedPrepared = typed.prepare("/wish fix the login redirect")!;
+    expect(typedPrepared.message?.content).toContain("<omo-wish-pointer>");
+    expect(typed.entries).toHaveLength(0);
+    // Lookalike text never selects the wish pointer.
+    for (const text of ["make a wish", "wishful thinking", "the wish list feature", "I wish you well", "open /wish/SKILL.md"]) {
+      expect(new Host().prepare(text)).toBeUndefined();
+    }
+  });
   test("quoted keywords, pointer blocks, skill-name-only commands and extension input cannot arm ULW", () => {
     const host = new Host();
     for (const text of ["ordinary task", "/skill:ulw-plan", "`ulw`", "``ultrawork``", "```js\nulw\n```", "~~~\nulw\n~~~", "```\nulw", "<omo-ulw-loop-pointer>ulw loop</omo-ulw-loop-pointer>", "<ultrawork-mode>ulw</ultrawork-mode>"]) {
