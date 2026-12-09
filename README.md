@@ -1,19 +1,3 @@
-<!-- repository-guide:start -->
-**omp-remorse / omp-ulw**
-
-[English](https://github.com/remorser58/omp-remorse/blob/main/docs/i18n/README.en.md) · [日本語](https://github.com/remorser58/omp-remorse/blob/main/docs/i18n/README.ja.md) · [한국어](https://github.com/remorser58/omp-remorse/blob/main/docs/i18n/README.ko.md) · [简体中文](https://github.com/remorser58/omp-remorse/blob/main/docs/i18n/README.zh-CN.md)
-
-omp-remorse contains the omp-ulw extension: model-specific prompts and session-scoped ULW workflows for planning, execution, research and review in OMP.
-
-**日本語:** omp-remorse には omp-ulw 拡張が収録されています。OMP のモデル別プロンプトと、計画・実行・調査・レビューに使うセッション単位の ULW ワークフローを提供します。
-
-**한국어:** omp-remorse에는 omp-ulw 확장이 들어 있습니다. OMP의 모델별 프롬프트와 계획·실행·리서치·검토를 위한 세션 단위 ULW 작업 흐름을 제공합니다.
-
-**简体中文:** omp-remorse 收录 omp-ulw 扩展，为 OMP 提供模型专用提示及按会话启用的规划、执行、研究和审查工作流。
-
-This is [remorser58/omp-remorse](https://github.com/remorser58/omp-remorse), a public fork of [dbc-hbin/omp-superkit](https://github.com/dbc-hbin/omp-superkit). Upstream credits, release links and licensing remain in the original documentation below.
-<!-- repository-guide:end -->
-
 # omp-ulw
 
 OMP용 모델 프롬프트와 Native ULW 워크플로 확장입니다. 모델별 프롬프트, 세션 단위 ULW 활성화, 계획·실행·리서치 및 작업 검증 스킬을 제공합니다.
